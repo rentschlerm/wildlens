@@ -21,7 +21,18 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
+      - name: Bundle latest plant models (if trained)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p android/app/src/main/assets/model
+          for f in cebu.tflite cebu.labels.json; do
+            gh release download model-cebu -p "$f" -D android/app/src/main/assets/model --clobber || echo "no $f yet"
+          done
+          ls -la android/app/src/main/assets/model
       - name: Build signed APK
+        env:
+          PLANTNET_KEY: ${{ secrets.PLANTNET_KEY }}
         run: gradle -p android assembleRelease --no-daemon
       - name: Name the APK
         run: cp android/app/build/outputs/apk/release/app-release.apk Wildlens.apk

@@ -12,6 +12,8 @@ android {
         targetSdk 34
         versionCode((System.getenv('GITHUB_RUN_NUMBER') ?: '1') as int)
         versionName "1.0.${System.getenv('GITHUB_RUN_NUMBER') ?: '0'}"
+        // Shared Pl@ntNet key from the PLANTNET_KEY GitHub secret, so users don't need their own.
+        buildConfigField 'String', 'PLANTNET_KEY', '"' + (System.getenv('PLANTNET_KEY') ?: '').trim() + '"'
     }
 
     signingConfigs {
@@ -35,6 +37,11 @@ android {
         main { assets.srcDirs = ['src/main/assets', '../../web'] }
     }
 
+    buildFeatures { buildConfig true }
+
+    // The .tflite model must not be compressed so it can be memory-mapped.
+    androidResources { noCompress += 'tflite' }
+
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_17
         targetCompatibility JavaVersion.VERSION_17
@@ -43,4 +50,5 @@ android {
 
 dependencies {
     implementation 'androidx.core:core:1.13.1'
+    implementation 'org.tensorflow:tensorflow-lite:2.16.1'
 }

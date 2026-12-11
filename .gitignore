@@ -4,3 +4,4 @@ android/app/build/
 android/local.properties
 *.apk
 __pycache__/
+android/app/src/main/assets/model/

@@ -20,7 +20,9 @@ import android.webkit.WebViewClient;
 
 import androidx.core.content.FileProvider;
 
+import org.json.JSONArray;
 import org.json.JSONObject;
+import org.tensorflow.lite.Interpreter;
 
 import java.io.ByteArrayOutputStream;
 import java.io.DataOutputStream;
@@ -31,7 +33,12 @@ import java.io.InputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
 import java.net.URLEncoder;
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
+import java.nio.MappedByteBuffer;
+import java.nio.channels.FileChannel;
 import java.nio.charset.StandardCharsets;
+import java.util.Arrays;
 
 /**
  * Wildlens shell.
@@ -50,6 +57,14 @@ public class MainActivity extends Activity {
     private static final int REQ_CAMERA = 11;
     private static final int REQ_GALLERY = 12;
     private static final int MAX_SIDE = 1280;
+    private static final String MODEL = "cebu";
+    private static final String MODEL_URL =
+            "https://github.com/rentschlerm/wildlens/releases/download/model-" + MODEL + "/";
+
+    private final Object modelLock = new Object();
+    private Interpreter tflite = null;
+    private JSONObject modelMeta = null;
+    private boolean modelChecked = false;
 
     private WebView web;
     private String current = "";
@@ -86,6 +101,8 @@ public class MainActivity extends Activity {
             if (cf != null) cameraFile = new File(cf);
         }
 
+        new Thread(this::loadModel).start();
+
         current = readSaved();
         if (current == null) current = readAsset();
         show(current);
@@ -101,6 +118,7 @@ public class MainActivity extends Activity {
     protected void onResume() {
         super.onResume();
         if (lastCheck == 0 || SystemClock.elapsedRealtime() - lastCheck > CHECK_EVERY_MS) checkForUpdate();
+        if (!modelChecked) { modelChecked = true; new Thread(this::checkModelUpdate).start(); }
     }
 
     @Override
@@ -223,8 +241,9 @@ public class MainActivity extends Activity {
             String body = "";
             try {
                 if (img == null) throw new Exception("no photo");
+                String key = (apiKey == null || apiKey.trim().isEmpty()) ? BuildConfig.PLANTNET_KEY : apiKey.trim();
                 String q = "https://my-api.plantnet.org/v2/identify/" + URLEncoder.encode(project, "UTF-8")
-                        + "?api-key=" + URLEncoder.encode(apiKey, "UTF-8")
+                        + "?api-key=" + URLEncoder.encode(key, "UTF-8")
                         + "&lang=" + URLEncoder.encode(lang, "UTF-8")
                         + "&nb-results=5&include-related-images=true";
                 String boundary = "----wildlens" + System.currentTimeMillis();
@@ -265,6 +284,15 @@ public class MainActivity extends Activity {
         public void identify(String apiKey, String project, String lang) { MainActivity.this.identify(apiKey, project, lang); }
 
         @JavascriptInterface
+        public void classify() { new Thread(MainActivity.this::classify).start(); }
+
+        @JavascriptInterface
+        public boolean hasModel() { synchronized (modelLock) { return tflite != null; } }
+
+        @JavascriptInterface
+        public boolean hasBuiltInKey() { return !BuildConfig.PLANTNET_KEY.isEmpty(); }
+
+        @JavascriptInterface
         public void openUrl(String url) { runOnUiThread(() -> openExternal(Uri.parse(url))); }
 
         @JavascriptInterface
@@ -279,6 +307,136 @@ public class MainActivity extends Activity {
         public String version() {
             try { return getPackageManager().getPackageInfo(getPackageName(), 0).versionName; }
             catch (Exception e) { return ""; }
+        }
+    }
+
+    // ---------------------------------------------------------------- on-device model
+
+    /** Loads the newest model: a downloaded one if present, otherwise the copy bundled in the APK. */
+    private void loadModel() {
+        try {
+            File dir = new File(getFilesDir(), "model");
+            File mf = new File(dir, MODEL + ".tflite"), lf = new File(dir, MODEL + ".labels.json");
+            MappedByteBuffer buf;
+            String labels;
+            if (mf.exists() && lf.exists()) {
+                try (FileInputStream in = new FileInputStream(mf)) {
+                    buf = in.getChannel().map(FileChannel.MapMode.READ_ONLY, 0, mf.length());
+                }
+                try (InputStream in = new FileInputStream(lf)) { labels = readAll(in); }
+            } else {
+                android.content.res.AssetFileDescriptor fd = getAssets().openFd("model/" + MODEL + ".tflite");
+                try (FileInputStream in = new FileInputStream(fd.getFileDescriptor())) {
+                    buf = in.getChannel().map(FileChannel.MapMode.READ_ONLY, fd.getStartOffset(), fd.getDeclaredLength());
+                }
+                try (InputStream in = getAssets().open("model/" + MODEL + ".labels.json")) { labels = readAll(in); }
+            }
+            Interpreter.Options o = new Interpreter.Options();
+            o.setNumThreads(4);
+            Interpreter it = new Interpreter(buf, o);
+            JSONObject meta = new JSONObject(labels);
+            synchronized (modelLock) {
+                if (tflite != null) tflite.close();
+                tflite = it;
+                modelMeta = meta;
+            }
+        } catch (Exception e) {
+            // No model yet: the app falls back to online identification.
+        }
+    }
+
+    /** Downloads a newer model from the GitHub release, if one was published. */
+    private void checkModelUpdate() {
+        try {
+            String labels = httpGetString(MODEL_URL + MODEL + ".labels.json");
+            if (labels == null) return;
+            String version = new JSONObject(labels).optString("version", "");
+            synchronized (modelLock) {
+                if (modelMeta != null && version.equals(modelMeta.optString("version"))) return;
+            }
+            File dir = new File(getFilesDir(), "model");
+            dir.mkdirs();
+            File tmp = new File(dir, MODEL + ".tflite.tmp");
+            HttpURLConnection c = (HttpURLConnection) new URL(MODEL_URL + MODEL + ".tflite").openConnection();
+            c.setConnectTimeout(15000);
+            c.setReadTimeout(60000);
+            if (c.getResponseCode() != 200) return;
+            try (InputStream in = c.getInputStream(); FileOutputStream out = new FileOutputStream(tmp)) {
+                byte[] b = new byte[65536];
+                int n;
+                while ((n = in.read(b)) > 0) out.write(b, 0, n);
+            }
+            c.disconnect();
+            if (tmp.length() < 100_000) { tmp.delete(); return; }
+            synchronized (modelLock) {
+                if (tflite != null) { tflite.close(); tflite = null; }
+                tmp.renameTo(new File(dir, MODEL + ".tflite"));
+                try (FileOutputStream out = new FileOutputStream(new File(dir, MODEL + ".labels.json"))) {
+                    out.write(labels.getBytes(StandardCharsets.UTF_8));
+                }
+            }
+            loadModel();
+        } catch (Exception ignored) { }
+    }
+
+    /** Runs the on-device model on the last photo and reports the top guesses to the page. */
+    private void classify() {
+        JSONObject res = new JSONObject();
+        try {
+            byte[] img = photoJpeg;
+            synchronized (modelLock) {
+                if (tflite == null || modelMeta == null || img == null) throw new Exception("no model");
+                int size = modelMeta.optInt("input", 224);
+                JSONArray labels = modelMeta.getJSONArray("labels");
+
+                Bitmap b = BitmapFactory.decodeByteArray(img, 0, img.length);
+                int s = Math.min(b.getWidth(), b.getHeight());
+                Bitmap sq = Bitmap.createBitmap(b, (b.getWidth() - s) / 2, (b.getHeight() - s) / 2, s, s);
+                Bitmap in = Bitmap.createScaledBitmap(sq, size, size, true);
+                int[] px = new int[size * size];
+                in.getPixels(px, 0, size, 0, 0, size, size);
+                ByteBuffer input = ByteBuffer.allocateDirect(4 * size * size * 3).order(ByteOrder.nativeOrder());
+                for (int p : px) {
+                    input.putFloat((p >> 16) & 0xFF);
+                    input.putFloat((p >> 8) & 0xFF);
+                    input.putFloat(p & 0xFF);
+                }
+                input.rewind();
+                float[][] out = new float[1][labels.length()];
+                tflite.run(input, out);
+
+                Integer[] idx = new Integer[labels.length()];
+                for (int i = 0; i < idx.length; i++) idx[i] = i;
+                final float[] pr = out[0];
+                Arrays.sort(idx, (x, y) -> Float.compare(pr[y], pr[x]));
+                JSONArray top = new JSONArray();
+                for (int i = 0; i < Math.min(5, idx.length); i++) {
+                    top.put(new JSONObject().put("s", labels.getString(idx[i])).put("p", (double) pr[idx[i]]));
+                }
+                res.put("ok", true)
+                   .put("top", top)
+                   .put("threshold", modelMeta.optDouble("threshold", 0.6))
+                   .put("version", modelMeta.optString("version"))
+                   .put("region", modelMeta.optString("region"));
+            }
+        } catch (Exception e) {
+            try { res.put("ok", false); } catch (Exception ignored) { }
+        }
+        js("window.wlLocalResult&&window.wlLocalResult(" + JSONObject.quote(res.toString()) + ")");
+    }
+
+    private static String httpGetString(String url) {
+        try {
+            HttpURLConnection c = (HttpURLConnection) new URL(url + "?t=" + System.currentTimeMillis()).openConnection();
+            c.setConnectTimeout(10000);
+            c.setReadTimeout(20000);
+            c.setUseCaches(false);
+            if (c.getResponseCode() != 200) return null;
+            String s = readAll(c.getInputStream());
+            c.disconnect();
+            return s;
+        } catch (Exception e) {
+            return null;
         }
     }
 

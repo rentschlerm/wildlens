@@ -1,0 +1,64 @@
+name: Train plant model
+
+on:
+  workflow_dispatch:
+    inputs:
+      region:
+        description: Region pack to train (regions/<name>.json)
+        default: cebu
+      per_class:
+        description: Photos per plant
+        default: '220'
+      budget_min:
+        description: Minutes allowed for training
+        default: '230'
+      publish:
+        description: Publish the model and rebuild the APK
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  train:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      REGION: ${{ inputs.region }}
+      PER_CLASS: ${{ inputs.per_class }}
+      TRAIN_BUDGET_MIN: ${{ inputs.budget_min }}
+      TF_CPP_MIN_LOG_LEVEL: '2'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install
+        run: pip install "tensorflow-cpu==2.15.1" "numpy<2" requests
+      - name: Cache photos
+        uses: actions/cache@v4
+        with:
+          path: data
+          key: photos-${{ inputs.region }}-${{ inputs.per_class }}-${{ hashFiles(format('regions/{0}.json', inputs.region)) }}
+      - name: Download photos from iNaturalist
+        run: python train/fetch.py
+      - name: Train
+        run: python train/train.py
+      - name: Keep results
+        uses: actions/upload-artifact@v4
+        with:
+          name: model-${{ inputs.region }}
+          path: out/
+      - name: Publish model
+        if: ${{ inputs.publish }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG=model-$REGION
+          NOTES=$(python -c "import json;m=json.load(open('out/metrics.json'))['test'];print(f\"Test photos: {m['images']} | top-1 {m['top1']:.1%} | top-3 {m['top3']:.1%} | when confident (>= {m['confident_threshold']}): {m['confident_accuracy']:.1%} accurate on {m['confident_share']:.0%} of photos | unknown plants rejected: {m['other_rejected']:.0%}\")")
+          gh release view $TAG >/dev/null 2>&1 || gh release create $TAG --title "Plant model: $REGION" --notes "On-device model" --latest=false
+          gh release edit $TAG --notes "$NOTES" --latest=false
+          gh release upload $TAG out/$REGION.tflite out/$REGION.labels.json out/metrics.json --clobber
+          gh workflow run android.yml --ref main

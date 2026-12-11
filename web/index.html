@@ -333,7 +333,7 @@ const VIEWS = {
       body: `
       <div class="preview">${a.preview?`<img src="${a.preview}" alt="Your photo">`:""}</div>
       <div id="scanout"><div class="spin"></div><p class="muted" style="text-align:center">Identifying…</p></div>`,
-      after(){ if (a.results) showResults(a.results); else if (a.error) showError(a.error); }
+      after(){ if (a.results) showResults(a.results, a.mode || "online"); else if (a.error) showError(a.error); }
     };
   },
 
@@ -363,7 +363,8 @@ const VIEWS = {
       title: "Settings",
       body: `
       <div class="box"><h3>Plant scanning</h3>
-        <p class="small" style="margin-top:0">Wildlens uses <b>Pl@ntNet</b>, a free plant identification service (500 scans a day). Each phone needs its own free key:</p>
+        <p class="small" style="margin-top:0">${hasModel()?"✓ The plant model is on your phone, so common plants are recognized offline. ":""}${hasFn(nat(),"hasBuiltInKey")&&nat().hasBuiltInKey()?"✓ Online checks with <b>Pl@ntNet</b> are built in. Nothing to set up.":"Online checks use <b>Pl@ntNet</b>."}</p>
+        <p class="small"><b>Optional:</b> use your own free Pl@ntNet key (500 scans a day) instead of the shared one:</p>
         <ol class="small" style="padding-left:18px;margin:0">
           <li>Open <a href="#" onclick="openUrl('https://my.plantnet.org/');return false">my.plantnet.org</a> and create a free account.</li>
           <li>Go to <b>Settings → API key</b> and copy your key.</li>
@@ -371,7 +372,7 @@ const VIEWS = {
         </ol>
         <div class="field"><input id="key" value="${esc(k)}" placeholder="Paste Pl@ntNet API key" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
         <div class="row" style="margin-top:10px"><button class="btn primary" onclick="saveKey()">Save key</button></div>
-        <p class="small muted" id="keymsg">${k?"✓ Key saved. You're ready to scan.":"No key yet — scanning won't work until you add one."}</p>
+        <p class="small muted" id="keymsg">${k?"✓ Your own key is saved.":(canScan()?"Not needed — scanning already works.":"No key yet — scanning won't work until you add one.")}</p>
       </div>
       <div class="box"><h3>Region</h3><button class="chip" onclick="go('regions')">📍 ${esc(region?.name||"")}</button></div>
       <div class="box"><h3>About</h3>
@@ -391,11 +392,15 @@ function openWiki(sci){ const c = store.get("img."+sci,null); openUrl(c?.page ||
 function confirmClear(){ store.set("history", []); return true; }
 
 function startScan(source){
-  if (!store.get("plantnetKey","")){ go("settings",{},true); setTimeout(()=>{ const m=$("#keymsg"); if(m){ m.textContent="Add your free Pl@ntNet key first, then scan."; m.style.color="var(--amber)"; } },50); return; }
+  if (!canScan()){ go("settings",{},true); setTimeout(()=>{ const m=$("#keymsg"); if(m){ m.textContent="Add your free Pl@ntNet key first, then scan."; m.style.color="var(--amber)"; } },50); return; }
   if (!source){ return chooseSource(); }
   if (nat() && nat().pickImage){ nat().pickImage(source); }
   else { const f = $("#filepick"); if (source==="camera") f.setAttribute("capture","environment"); else f.removeAttribute("capture"); f.value=""; f.click(); }
 }
+function hasFn(n, f){ return !!(n && typeof n[f] === "function"); }
+function hasModel(){ const n = nat(); try{ return hasFn(n,"hasModel") && n.hasModel(); }catch(e){ return false; } }
+function hasOnline(){ const n = nat(); try{ return !!store.get("plantnetKey","") || (hasFn(n,"hasBuiltInKey") && n.hasBuiltInKey()); }catch(e){ return !!store.get("plantnetKey",""); } }
+function canScan(){ return hasModel() || hasOnline(); }
 function chooseSource(){
   const ex = document.getElementById("srcsheet"); if (ex) ex.remove();
   const d = document.createElement("div"); d.id="srcsheet";
@@ -410,8 +415,38 @@ function chooseSource(){
 // Native: Java calls this with a preview data URL after the user picks/takes a photo.
 window.wlImage = function(preview){
   go("scan", {preview});
-  nat().identify(store.get("plantnetKey",""), region?.plantnetProject || "all", "en");
+  if (hasModel()) nat().classify();
+  else onlineIdentify();
 };
+function onlineIdentify(){
+  const cur = stack[stack.length-1];
+  if (cur.view !== "scan") return;
+  if (!hasOnline()){
+    if (cur.args.local) return showLocal(cur.args.local, "unsure");
+    return window.wlIdentifyResult(401, "{}");
+  }
+  const out = $("#scanout"); if (out) out.innerHTML = `<div class="spin"></div><p class="muted" style="text-align:center">Checking online…</p>`;
+  nat().identify(store.get("plantnetKey",""), region?.plantnetProject || "all", "en");
+}
+// Native: on-device model result
+window.wlLocalResult = function(json){
+  let r = null; try{ r = JSON.parse(json); }catch(e){}
+  const cur = stack[stack.length-1];
+  if (cur.view !== "scan") return;
+  if (!r || !r.ok) return onlineIdentify();
+  const top = (r.top||[]).filter(t => t.s !== "__other__");
+  const local = top.map(t => ({score:t.p, sci:t.s, common:[], family:"", img:"", src:"local"}));
+  const best = (r.top||[])[0];
+  cur.args.local = local;
+  if (best && best.s !== "__other__" && best.p >= (r.threshold || 0.6)) return showLocal(local, "sure");
+  onlineIdentify();
+};
+function showLocal(local, mode){
+  const cur = stack[stack.length-1];
+  cur.args.results = local; cur.args.mode = mode;
+  saveHistory(local, cur.args.preview);
+  showResults(local, mode);
+}
 window.wlImageError = function(msg){ if (msg) toast(msg); };
 // Native: Java calls this with the raw API response (or an error string).
 window.wlIdentifyResult = function(code, body){
@@ -422,7 +457,10 @@ window.wlIdentifyResult = function(code, body){
     : code === 429 ? "Daily scan limit reached. Try again tomorrow."
     : code === 0 ? "No internet connection. Scanning needs internet; the plant guide works offline."
     : (j && j.message) ? j.message : "Something went wrong. Please try again.";
-  const cur = stack[stack.length-1]; if (cur.view === "scan"){ cur.args.error = msg; showError(msg); }
+  const cur = stack[stack.length-1];
+  if (cur.view !== "scan") return;
+  if (cur.args.local && cur.args.local.length){ showLocal(cur.args.local, code === 0 ? "offline" : "unsure"); return; }
+  cur.args.error = msg; showError(msg);
 };
 
 // Browser fallback (when testing outside the app)
@@ -447,28 +485,30 @@ function handleResults(j){
   }));
   const cur = stack[stack.length-1];
   if (cur.view !== "scan") return;
-  cur.args.results = results;
-  // save to history
-  const top = results[0];
-  if (top){
-    const p = findLocal(top.sci);
-    makeThumb(cur.args.preview, 160).then(thumb => {
-      const h = store.get("history", []);
-      h.unshift({t:Date.now(), name: p ? (p.ceb ? p.ceb.split(",")[0] : p.en) : (top.common[0] || top.sci), sci: top.sci, score: top.score, thumb, results});
-      store.set("history", h.slice(0, 40));
-    });
-  }
-  showResults(results);
+  cur.args.results = results; cur.args.mode = "online";
+  saveHistory(results, cur.args.preview);
+  showResults(results, "online");
+}
+function saveHistory(results, preview){
+  const top = results[0]; if (!top) return;
+  const p = findLocal(top.sci);
+  makeThumb(preview, 160).then(thumb => {
+    const h = store.get("history", []);
+    h.unshift({t:Date.now(), name: p ? (p.ceb ? p.ceb.split(",")[0] : p.en) : (top.common[0] || top.sci), sci: top.sci, score: top.score, thumb, results});
+    store.set("history", h.slice(0, 40));
+  });
 }
 function makeThumb(src, size){ return new Promise(res => { if(!src) return res(""); const im = new Image(); im.onload = () => { const s = size/Math.min(im.width, im.height); const c = document.createElement("canvas"); c.width = c.height = size; c.getContext("2d").drawImage(im, (size-im.width*s)/2, (size-im.height*s)/2, im.width*s, im.height*s); res(c.toDataURL("image/jpeg",.7)); }; im.onerror = () => res(""); im.src = src; }); }
 
-function showResults(results){
+function showResults(results, mode){
   const out = $("#scanout"); if (!out) return;
   if (!results.length){ showError("No plant recognized. Try a closer photo of a single leaf or flower."); return; }
   const top = results[0], p = findLocal(top.sci);
   const pct = s => Math.round(s*100);
-  const low = top.score < 0.25;
+  const low = mode === "online" && top.score < 0.25;
   let html = "";
+  if (mode === "sure") html += `<div class="alert info"><span>📱</span><div><b>Matched on your phone</b>Works offline. ${hasOnline()?`<a href="#" onclick="onlineIdentify();return false">Double-check online</a>`:""}</div></div>`;
+  if (mode === "unsure" || mode === "offline") html += `<div class="alert warn"><span>🤔</span><div><b>Not sure</b>${mode==="offline"?"You're offline, so these are the phone's best guesses. Connect to the internet for a better check.":"These are only guesses. Try a closer photo of one leaf or flower, with a plain background."}</div></div>`;
   if (low) html += `<div class="alert warn"><span>🤔</span><div><b>Not sure</b>The match is weak. Try another photo closer to a leaf or flower, with a plain background.</div></div>`;
   if (p){
     html += `<div class="sec">Best match · ${pct(top.score)}%</div>${plantRow(p)}`;
@@ -490,7 +530,7 @@ function showResults(results){
     }).join("")}</div>`;
   }
   html += `<div class="row" style="margin-top:16px"><button class="btn primary" onclick="startScan()">Scan another</button></div>
-  <p class="foot">Identification by Pl@ntNet. Never eat or use a plant based only on a scan.</p>`;
+  <p class="foot">${mode==="online"?"Identification by Pl@ntNet.":"Identified on your phone by the Wildlens model."} Never eat or use a plant based only on a scan.</p>`;
   out.innerHTML = html;
   hydrateImgs(out);
 }
@@ -498,7 +538,7 @@ function showError(msg){
   const out = $("#scanout"); if (!out) return;
   out.innerHTML = `<div class="alert warn"><span>⚠️</span><div>${esc(msg)}</div></div><div class="row" style="margin-top:14px"><button class="btn primary" onclick="startScan()">Try again</button>${/key/i.test(msg)?`<button class="btn line" onclick="go('settings',{},true)">Settings</button>`:""}</div>`;
 }
-function openHistory(i){ const h = store.get("history", [])[i]; if (!h) return; go("scan", {preview:h.thumb, results:h.results}); }
+function openHistory(i){ const h = store.get("history", [])[i]; if (!h) return; go("scan", {preview:h.thumb, results:h.results, mode:(h.results[0]&&h.results[0].src==="local")?"sure":"online"}); }
 function toast(m){ const d=document.createElement("div"); d.textContent=m; d.style.cssText="position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:12px;z-index:30;font-size:14px;max-width:86%"; document.body.appendChild(d); setTimeout(()=>d.remove(),3000); }
 
 /* ---------- Self-update hooks (Android shell) ---------- */
