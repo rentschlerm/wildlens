@@ -1,0 +1,2857 @@
+{
+"id": "cebu",
+"name": "Cebu, Philippines",
+"short": "Cebu",
+"langs": {
+"ceb": "Cebuano",
+"tl": "Tagalog"
+},
+"plantnetProject": "all",
+"sources": [
+"Miano et al., Ethnobotanical Inventory of Medically-Important Plant Roots in Cebu Island (Asian Journal of Biodiversity)",
+"Philippine Traditional Knowledge Digital Library on Health (tkdlph.com), Cebu entries",
+"Philippine DOH list of 10 approved herbal medicines"
+],
+"species": [
+{
+"s": "Vitex negundo",
+"en": "Five-leaved chaste tree",
+"ceb": "Lagundi",
+"tl": "Lagundi",
+"cat": [
+"medicinal",
+"tree"
+],
+"org": "native",
+"doh": true,
+"part": "Leaves",
+"uses": [
+"Leaf decoction for cough, colds and mild asthma",
+"Sold as approved lagundi syrup and tablets",
+"Leaves are also used for fever and body aches"
+],
+"warn": ""
+},
+{
+"s": "Blumea balsamifera",
+"en": "Ngai camphor",
+"ceb": "Gabon, Hamlibon",
+"tl": "Sambong",
+"cat": [
+"medicinal"
+],
+"org": "native",
+"doh": true,
+"part": "Leaves",
+"uses": [
+"Leaf tea as a diuretic; approved as sambong tablets for kidney stones",
+"Steam or poultice for colds and fever",
+"Folk use for stomachache and flatulence"
+],
+"warn": ""
+},
+{
+"s": "Ehretia microphylla",
+"en": "Philippine tea tree",
+"ceb": "Alangit-ngit, Langit-ngit",
+"tl": "Tsaang gubat",
+"cat": [
+"medicinal"
+],
+"org": "native",
+"doh": true,
+"part": "Leaves",
+"uses": [
+"Leaf tea for stomachache and diarrhea",
+"Mouthwash from leaves",
+"Popular bonsai plant (Fukien tea)"
+],
+"warn": ""
+},
+{
+"s": "Combretum indicum",
+"en": "Rangoon creeper",
+"ceb": "Niyog-niyogan",
+"tl": "Niyog-niyogan",
+"cat": [
+"medicinal",
+"vine",
+"flower"
+],
+"org": "introduced",
+"doh": true,
+"part": "Seeds",
+"uses": [
+"Dried seeds used to expel intestinal worms",
+"Climbing vine with pink-white flowers on fences"
+],
+"warn": "Too many seeds cause hiccups, vomiting and diarrhea. Follow DOH dosing and ask a doctor before giving to children."
+},
+{
+"s": "Psidium guajava",
+"en": "Guava",
+"ceb": "Bayabas",
+"tl": "Bayabas",
+"cat": [
+"medicinal",
+"food",
+"tree"
+],
+"org": "introduced",
+"doh": true,
+"part": "Leaves, fruit",
+"uses": [
+"Boiled young leaves to wash wounds",
+"Leaf decoction for diarrhea and as mouthwash",
+"Fruit is rich in vitamin C"
+],
+"warn": ""
+},
+{
+"s": "Senna alata",
+"en": "Ringworm bush",
+"ceb": "Sunting, Andalan",
+"tl": "Akapulko",
+"cat": [
+"medicinal",
+"flower"
+],
+"org": "introduced",
+"doh": true,
+"part": "Leaves",
+"uses": [
+"Crushed leaf juice or ointment on ringworm, tinea flava (an-an) and other fungal skin problems",
+"Yellow candle-like flowers"
+],
+"warn": "For skin use. Taken by mouth it is a strong laxative."
+},
+{
+"s": "Peperomia pellucida",
+"en": "Shiny bush",
+"ceb": "Sinaw-sinaw",
+"tl": "Ulasimang bato, Pansit-pansitan",
+"cat": [
+"medicinal",
+"weed",
+"food"
+],
+"org": "introduced",
+"doh": true,
+"part": "Whole plant",
+"uses": [
+"Eaten fresh as salad or tea for gout and high uric acid",
+"Grows in damp shady spots and pots"
+],
+"warn": ""
+},
+{
+"s": "Allium sativum",
+"en": "Garlic",
+"ceb": "Ahos",
+"tl": "Bawang",
+"cat": [
+"medicinal",
+"food"
+],
+"org": "introduced",
+"doh": true,
+"part": "Bulb",
+"uses": [
+"Everyday cooking",
+"Approved herbal aid for lowering cholesterol"
+],
+"warn": "Can increase bleeding risk if taken in large amounts with blood thinners."
+},
+{
+"s": "Momordica charantia",
+"en": "Bitter gourd",
+"ceb": "Palya, Ampalaya",
+"tl": "Ampalaya",
+"cat": [
+"medicinal",
+"food",
+"vine"
+],
+"org": "native",
+"doh": true,
+"part": "Fruit, leaves",
+"uses": [
+"Vegetable in pinakbet, guisado and soups",
+"Approved herbal aid for blood sugar control"
+],
+"warn": "Avoid in pregnancy. Diabetics should check with their doctor because it adds to medicine effects."
+},
+{
+"s": "Mentha × cordifolia",
+"en": "Peppermint (yerba buena)",
+"ceb": "Herba buena",
+"tl": "Yerba buena",
+"cat": [
+"medicinal",
+"food"
+],
+"org": "introduced",
+"doh": true,
+"part": "Leaves",
+"uses": [
+"Leaf tea for pain, headache and cough",
+"Crushed leaves rubbed on insect bites",
+"Flavoring for drinks"
+],
+"warn": ""
+},
+{
+"s": "Euphorbia hirta",
+"en": "Asthma plant",
+"ceb": "Tawa-tawa, Mangagaw, Salingkapaw",
+"tl": "Tawa-tawa, Gatas-gatas",
+"cat": [
+"medicinal",
+"weed"
+],
+"org": "introduced",
+"part": "Whole plant",
+"uses": [
+"Widely used in Cebu as a folk drink during dengue",
+"Folk remedy for asthma and cough",
+"Milky sap applied on warts"
+],
+"warn": "Not a cure for dengue. Dengue needs medical care; go to a clinic for warning signs like bleeding or severe stomach pain."
+},
+{
+"s": "Moringa oleifera",
+"en": "Moringa",
+"ceb": "Kamunggay, Kalamunggay",
+"tl": "Malunggay",
+"cat": [
+"food",
+"medicinal",
+"tree"
+],
+"org": "introduced",
+"part": "Leaves, pods",
+"uses": [
+"Leaves added to tinola, monggo and soups; very nutritious",
+"Given to breastfeeding mothers",
+"Folk use for wounds, toothache and ringworm"
+],
+"warn": "Root and root bark can be toxic; eat the leaves and pods."
+},
+{
+"s": "Cymbopogon citratus",
+"en": "Lemongrass",
+"ceb": "Tanglad, Tangad",
+"tl": "Tanglad",
+"cat": [
+"food",
+"medicinal",
+"grass"
+],
+"org": "introduced",
+"part": "Stems, leaves",
+"uses": [
+"Stuffed in lechon and used in soups and tea",
+"Folk tea for high blood pressure and stomachache",
+"Planted to keep mosquitoes away"
+],
+"warn": ""
+},
+{
+"s": "Heliotropium indicum",
+"en": "Indian heliotrope",
+"ceb": "Elepante, Trumpante",
+"tl": "Trompang-elepante",
+"cat": [
+"medicinal",
+"weed"
+],
+"org": "introduced",
+"part": "Leaves, roots",
+"uses": [
+"Cebu folk healers use it for 'binat' (relapse) and tonsillitis",
+"Flower spike curls like an elephant trunk"
+],
+"warn": "Contains alkaloids that can damage the liver. Not for regular drinking."
+},
+{
+"s": "Centella asiatica",
+"en": "Gotu kola",
+"ceb": "Pag-ulingon",
+"tl": "Takip-kuhol",
+"cat": [
+"medicinal",
+"weed",
+"food"
+],
+"org": "native",
+"part": "Leaves",
+"uses": [
+"Leaf poultice for wounds and skin problems",
+"Eaten as salad; used in skin creams",
+"Cebu folk healers use the roots after childbirth"
+],
+"warn": ""
+},
+{
+"s": "Ficus septica",
+"en": "Hauili fig",
+"ceb": "Labnog, Lagnob",
+"tl": "Hauili",
+"cat": [
+"medicinal",
+"tree"
+],
+"org": "native",
+"part": "Leaves, roots",
+"uses": [
+"Folk remedy for fever and cough",
+"Heated leaves applied on boils and swelling"
+],
+"warn": "Sap can irritate skin and eyes."
+},
+{
+"s": "Lagerstroemia speciosa",
+"en": "Queen's crape myrtle",
+"ceb": "Banaba",
+"tl": "Banaba",
+"cat": [
+"medicinal",
+"tree",
+"flower"
+],
+"org": "native",
+"part": "Leaves",
+"uses": [
+"Leaf tea traditionally used for blood sugar",
+"Shade and street tree with purple flowers in summer"
+],
+"warn": ""
+},
+{
+"s": "Annona muricata",
+"en": "Soursop",
+"ceb": "Guyabano, Sikurabaw",
+"tl": "Guyabano",
+"cat": [
+"food",
+"medicinal",
+"tree"
+],
+"org": "introduced",
+"part": "Fruit, leaves",
+"uses": [
+"Fruit eaten fresh or as juice",
+"Folk leaf tea for cough, high blood pressure and stomachache"
+],
+"warn": "Seeds are toxic. Long-term leaf tea has been linked to nerve problems."
+},
+{
+"s": "Orthosiphon aristatus",
+"en": "Cat's whiskers",
+"ceb": "Balbas-pusa, Wachichao",
+"tl": "Balbas-pusa",
+"cat": [
+"medicinal",
+"flower"
+],
+"org": "native",
+"part": "Leaves",
+"uses": [
+"Leaf tea used as a diuretic and for kidney problems",
+"White flowers with long whisker-like stamens"
+],
+"warn": "People with kidney disease should see a doctor instead of self-treating."
+},
+{
+"s": "Mimosa pudica",
+"en": "Sensitive plant",
+"ceb": "Kipi-kipi, Hibi-hibi",
+"tl": "Makahiya",
+"cat": [
+"weed",
+"medicinal"
+],
+"org": "introduced",
+"part": "Roots, leaves",
+"uses": [
+"Leaves fold when touched",
+"Folk use in Cebu for cough and stomachache",
+"Folk tea for sleep"
+],
+"warn": "Thorny stems."
+},
+{
+"s": "Catharanthus roseus",
+"en": "Madagascar periwinkle",
+"ceb": "Kumintang",
+"tl": "Tsitsirika",
+"cat": [
+"flower",
+"medicinal"
+],
+"org": "introduced",
+"part": "Whole plant",
+"uses": [
+"Common garden flower",
+"Source of the cancer medicines vinblastine and vincristine"
+],
+"warn": "Poisonous. Do not drink as tea or use to self-treat cancer."
+},
+{
+"s": "Gliricidia sepium",
+"en": "Mother of cocoa",
+"ceb": "Madre de cacao",
+"tl": "Kakawate",
+"cat": [
+"tree",
+"medicinal"
+],
+"org": "introduced",
+"part": "Leaves",
+"uses": [
+"Crushed leaves rubbed on dogs for mange and on skin for scabies",
+"Live fences and shade for cacao",
+"Pink flowers eaten in some areas"
+],
+"warn": "Seeds, bark and roots are toxic; used as rat poison."
+},
+{
+"s": "Carica papaya",
+"en": "Papaya",
+"ceb": "Kapayas",
+"tl": "Papaya",
+"cat": [
+"food",
+"medicinal",
+"tree"
+],
+"org": "introduced",
+"part": "Fruit, leaves",
+"uses": [
+"Ripe fruit eaten fresh; green fruit in tinola and atsara",
+"Young leaves juiced as a folk remedy during dengue",
+"Male flowers used for stomachache in Cebu"
+],
+"warn": "Unripe papaya latex should be avoided in pregnancy."
+},
+{
+"s": "Zingiber officinale",
+"en": "Ginger",
+"ceb": "Luy-a",
+"tl": "Luya",
+"cat": [
+"food",
+"medicinal"
+],
+"org": "introduced",
+"part": "Rhizome",
+"uses": [
+"Salabat (ginger tea) for sore throat and colds",
+"Nausea and motion sickness",
+"Cooking: tinola, fish soups"
+],
+"warn": ""
+},
+{
+"s": "Curcuma longa",
+"en": "Turmeric",
+"ceb": "Dulaw, Kalawag",
+"tl": "Luyang dilaw",
+"cat": [
+"food",
+"medicinal"
+],
+"org": "introduced",
+"part": "Rhizome",
+"uses": [
+"Yellow color and flavor in cooking",
+"Tea used for joint pain and inflammation"
+],
+"warn": ""
+},
+{
+"s": "Coleus amboinicus",
+"en": "Cuban oregano",
+"ceb": "Kalabo",
+"tl": "Oregano",
+"cat": [
+"medicinal",
+"food"
+],
+"org": "introduced",
+"part": "Leaves",
+"uses": [
+"Leaf juice or warm leaves for cough, especially for kids",
+"Thick fragrant leaves used in cooking"
+],
+"warn": ""
+},
+{
+"s": "Jatropha curcas",
+"en": "Physic nut",
+"ceb": "Tuba-tuba",
+"tl": "Tuba-tuba",
+"cat": [
+"medicinal",
+"tree"
+],
+"org": "introduced",
+"part": "Sap",
+"uses": [
+"Sap dabbed on toothache and small wounds in folk medicine",
+"Living fences; seed oil for biodiesel"
+],
+"warn": "Seeds are very poisonous and look tasty; children have been poisoned eating them."
+},
+{
+"s": "Ricinus communis",
+"en": "Castor bean",
+"ceb": "Tangan-tangan",
+"tl": "Tangan-tangan",
+"cat": [
+"weed",
+"medicinal"
+],
+"org": "introduced",
+"part": "Leaves, seed oil",
+"uses": [
+"Warm leaves applied on swelling and joint pain",
+"Seeds are the source of castor oil"
+],
+"warn": "Seeds are deadly poisonous (ricin). Never eat them."
+},
+{
+"s": "Phyllanthus amarus",
+"en": "Stonebreaker",
+"ceb": "Sampa-sampalukan",
+"tl": "Sampa-sampalukan",
+"cat": [
+"weed",
+"medicinal"
+],
+"org": "introduced",
+"part": "Whole plant",
+"uses": [
+"Folk tea for kidney stones and liver",
+"Tiny seeds hang under the leaves"
+],
+"warn": ""
+},
+{
+"s": "Chromolaena odorata",
+"en": "Siam weed",
+"ceb": "Hagonoy",
+"tl": "Hagonoy",
+"cat": [
+"weed",
+"medicinal"
+],
+"org": "introduced",
+"invasive": true,
+"part": "Leaves",
+"uses": [
+"Crushed leaves pressed on cuts to stop bleeding",
+"Very common roadside weed"
+],
+"warn": "Invasive. Toxic to livestock in large amounts."
+},
+{
+"s": "Tinospora crispa",
+"en": "Makabuhay vine",
+"ceb": "Panyawan",
+"tl": "Makabuhay",
+"cat": [
+"medicinal",
+"vine"
+],
+"org": "native",
+"part": "Stem",
+"uses": [
+"Very bitter stem soaked or boiled for fever and body pain",
+"Applied on itchy skin and wounds"
+],
+"warn": "Regular drinking has been linked to liver damage."
+},
+{
+"s": "Andrographis paniculata",
+"en": "King of bitters",
+"ceb": "Serpentina",
+"tl": "Serpentina",
+"cat": [
+"medicinal"
+],
+"org": "introduced",
+"part": "Leaves",
+"uses": [
+"Bitter leaf tea for colds and fever"
+],
+"warn": "Avoid in pregnancy."
+},
+{
+"s": "Coleus scutellarioides",
+"en": "Coleus",
+"ceb": "Mayana",
+"tl": "Mayana",
+"cat": [
+"flower",
+"medicinal"
+],
+"org": "native",
+"part": "Leaves",
+"uses": [
+"Colorful ornamental leaves",
+"Warm crushed leaves placed on bruises and sprains"
+],
+"warn": ""
+},
+{
+"s": "Kalanchoe pinnata",
+"en": "Life plant",
+"ceb": "Kataka-taka",
+"tl": "Katakataka",
+"cat": [
+"medicinal",
+"flower"
+],
+"org": "introduced",
+"part": "Leaves",
+"uses": [
+"Warm leaves on burns, wounds and boils",
+"New plantlets grow from the leaf edges"
+],
+"warn": "Toxic to pets and livestock if eaten."
+},
+{
+"s": "Aloe vera",
+"en": "Aloe vera",
+"ceb": "Sabila",
+"tl": "Sabila",
+"cat": [
+"medicinal"
+],
+"org": "introduced",
+"part": "Leaf gel",
+"uses": [
+"Gel on burns, sunburn and skin",
+"Used as hair treatment"
+],
+"warn": "The yellow sap under the skin is a strong laxative."
+},
+{
+"s": "Bixa orellana",
+"en": "Annatto",
+"ceb": "Achuete",
+"tl": "Atsuwete",
+"cat": [
+"food",
+"tree"
+],
+"org": "introduced",
+"part": "Seeds",
+"uses": [
+"Red seeds color food (kare-kare, pancit, lechon manok)"
+],
+"warn": ""
+},
+{
+"s": "Pandanus amaryllifolius",
+"en": "Fragrant pandan",
+"ceb": "Pandan",
+"tl": "Pandan mabango",
+"cat": [
+"food"
+],
+"org": "native",
+"part": "Leaves",
+"uses": [
+"Leaves added to rice, drinks and desserts for aroma"
+],
+"warn": ""
+},
+{
+"s": "Ocimum basilicum",
+"en": "Sweet basil",
+"ceb": "Sangig",
+"tl": "Balanoy",
+"cat": [
+"food",
+"medicinal"
+],
+"org": "introduced",
+"part": "Leaves",
+"uses": [
+"Cooking herb",
+"Folk use for colds and stomach gas"
+],
+"warn": ""
+},
+{
+"s": "Hibiscus rosa-sinensis",
+"en": "Chinese hibiscus",
+"ceb": "Tapulanga",
+"tl": "Gumamela",
+"cat": [
+"flower",
+"medicinal"
+],
+"org": "introduced",
+"part": "Flowers, leaves",
+"uses": [
+"Common hedge flower",
+"Pounded flower buds on boils; flower tea for cough",
+"Kids use the sap to make bubbles"
+],
+"warn": ""
+},
+{
+"s": "Cordia dichotoma",
+"en": "Indian cherry",
+"ceb": "Anonang",
+"tl": "Anonang",
+"cat": [
+"tree",
+"medicinal"
+],
+"org": "native",
+"part": "Roots, fruit",
+"uses": [
+"Sticky fruit pulp used as glue",
+"Roots used by Cebu healers after childbirth"
+],
+"warn": ""
+},
+{
+"s": "Callicarpa candicans",
+"en": "Hairy beautyberry",
+"ceb": "Tigaw",
+"tl": "Tigau",
+"cat": [
+"medicinal"
+],
+"org": "native",
+"part": "Roots, leaves",
+"uses": [
+"Cebu folk healers use the roots for stomachache, flatulence and relapse"
+],
+"warn": "Leaves were traditionally used to stun fish; do not eat."
+},
+{
+"s": "Senna occidentalis",
+"en": "Coffee senna",
+"ceb": "Balatong-aso",
+"tl": "Balatong-aso",
+"cat": [
+"weed",
+"medicinal"
+],
+"org": "introduced",
+"part": "Seeds, roots",
+"uses": [
+"Roasted seeds once used as a coffee substitute",
+"Folk remedy in Cebu for relapse"
+],
+"warn": "Raw seeds and leaves are toxic, especially to children and animals."
+},
+{
+"s": "Leucaena leucocephala",
+"en": "White leadtree",
+"ceb": "Ipil-ipil, Kabahero",
+"tl": "Ipil-ipil",
+"cat": [
+"tree",
+"weed"
+],
+"org": "introduced",
+"invasive": true,
+"part": "Leaves, wood",
+"uses": [
+"Goat and cattle feed",
+"Firewood and charcoal",
+"Roots used for toothache in San Remigio"
+],
+"warn": "Invasive. Too much feed causes hair loss in horses, pigs and rabbits."
+},
+{
+"s": "Kleinhovia hospita",
+"en": "Guest tree",
+"ceb": "Tan-ag",
+"tl": "Tan-ag",
+"cat": [
+"tree",
+"medicinal"
+],
+"org": "native",
+"part": "Roots, leaves",
+"uses": [
+"Young leaves eaten in some areas",
+"Roots used by Cebu folk healers"
+],
+"warn": ""
+},
+{
+"s": "Melanolepis multiglandulosa",
+"en": "Alim",
+"ceb": "Tambuku, Alim",
+"tl": "Alim",
+"cat": [
+"tree",
+"medicinal"
+],
+"org": "native",
+"part": "Roots, leaves",
+"uses": [
+"Folk remedy for fever in Argao and Naga",
+"Bathing water after childbirth"
+],
+"warn": ""
+},
+{
+"s": "Eleusine indica",
+"en": "Goosegrass",
+"ceb": "Bila-bila",
+"tl": "Paragis",
+"cat": [
+"grass",
+"weed",
+"medicinal"
+],
+"org": "native",
+"part": "Whole plant",
+"uses": [
+"Folk tea for fever and as a diuretic",
+"Tough weed of lawns and roadsides"
+],
+"warn": ""
+},
+{
+"s": "Imperata cylindrica",
+"en": "Cogon grass",
+"ceb": "Kogon",
+"tl": "Kugon",
+"cat": [
+"grass",
+"weed",
+"medicinal"
+],
+"org": "native",
+"invasive": true,
+"part": "Leaves, roots",
+"uses": [
+"Thatch roofing",
+"Root tea used as a diuretic",
+"Used in Cebu for teething fever in babies"
+],
+"warn": "Spreads aggressively and burns easily."
+},
+{
+"s": "Ceiba pentandra",
+"en": "Kapok tree",
+"ceb": "Doldol, Gapas-gapas",
+"tl": "Buboy",
+"cat": [
+"tree"
+],
+"org": "introduced",
+"part": "Fiber",
+"uses": [
+"Cotton-like fiber stuffed in pillows and mattresses",
+"Folk fever remedy"
+],
+"warn": ""
+},
+{
+"s": "Chrysophyllum cainito",
+"en": "Star apple",
+"ceb": "Kaimito",
+"tl": "Kaimito",
+"cat": [
+"food",
+"tree"
+],
+"org": "introduced",
+"part": "Fruit",
+"uses": [
+"Sweet purple or green fruit",
+"Leaves used for diarrhea in San Remigio"
+],
+"warn": "The skin's latex is sticky; don't eat the skin."
+},
+{
+"s": "Persea americana",
+"en": "Avocado",
+"ceb": "Abokado",
+"tl": "Abukado",
+"cat": [
+"food",
+"tree"
+],
+"org": "introduced",
+"part": "Fruit",
+"uses": [
+"Eaten with milk and sugar or in shakes"
+],
+"warn": "Leaves and pits are toxic to pets."
+},
+{
+"s": "Mangifera indica",
+"en": "Mango",
+"ceb": "Mangga",
+"tl": "Mangga",
+"cat": [
+"food",
+"tree"
+],
+"org": "introduced",
+"part": "Fruit",
+"uses": [
+"Carabao mango is the source of Cebu's famous dried mangoes",
+"Green mango with bagoong",
+"Leaves used in folk medicine"
+],
+"warn": "Sap and skin can cause itchy rashes in some people."
+},
+{
+"s": "Cocos nucifera",
+"en": "Coconut",
+"ceb": "Lubi",
+"tl": "Niyog",
+"cat": [
+"food",
+"tree",
+"coastal"
+],
+"org": "native",
+"part": "Whole tree",
+"uses": [
+"Buko water and meat, coconut milk and oil",
+"Tuba (palm wine) and vinegar",
+"Leaves for puso (hanging rice) and brooms"
+],
+"warn": "Falling nuts are dangerous; don't rest under laden trees."
+},
+{
+"s": "Musa × paradisiaca",
+"en": "Banana",
+"ceb": "Saging",
+"tl": "Saging",
+"cat": [
+"food"
+],
+"org": "native",
+"part": "Fruit, leaves, heart",
+"uses": [
+"Saba, lakatan and other varieties",
+"Banana heart cooked as a vegetable",
+"Leaves wrap food and line plates"
+],
+"warn": ""
+},
+{
+"s": "Citrus maxima",
+"en": "Pomelo",
+"ceb": "Buongon",
+"tl": "Suha",
+"cat": [
+"food",
+"tree"
+],
+"org": "native",
+"part": "Fruit, leaves",
+"uses": [
+"Large sweet citrus fruit",
+"Leaves used in folk remedies"
+],
+"warn": "Like grapefruit, it can interact with some medicines."
+},
+{
+"s": "Citrus × microcarpa",
+"en": "Calamansi",
+"ceb": "Limonsito",
+"tl": "Kalamansi",
+"cat": [
+"food",
+"medicinal"
+],
+"org": "native",
+"part": "Fruit",
+"uses": [
+"Squeezed on food and in juice",
+"Juice with honey for cough"
+],
+"warn": ""
+},
+{
+"s": "Tamarindus indica",
+"en": "Tamarind",
+"ceb": "Sambag",
+"tl": "Sampalok",
+"cat": [
+"food",
+"tree",
+"medicinal"
+],
+"org": "introduced",
+"part": "Fruit, leaves",
+"uses": [
+"Sour pods for sinigang and candy",
+"Leaves and pulp used as a mild laxative"
+],
+"warn": ""
+},
+{
+"s": "Averrhoa bilimbi",
+"en": "Bilimbi",
+"ceb": "Iba, Kamyas",
+"tl": "Kamias",
+"cat": [
+"food",
+"tree"
+],
+"org": "introduced",
+"part": "Fruit",
+"uses": [
+"Very sour fruit used to sour fish dishes",
+"Pickled or candied"
+],
+"warn": "High in oxalic acid; drinking lots of the juice can harm kidneys."
+},
+{
+"s": "Averrhoa carambola",
+"en": "Star fruit",
+"ceb": "Balimbing",
+"tl": "Balimbing",
+"cat": [
+"food",
+"tree"
+],
+"org": "introduced",
+"part": "Fruit",
+"uses": [
+"Star-shaped fruit eaten fresh or with salt"
+],
+"warn": "People with kidney disease must not eat it; it can be toxic for them."
+},
+{
+"s": "Artocarpus heterophyllus",
+"en": "Jackfruit",
+"ceb": "Nangka",
+"tl": "Langka",
+"cat": [
+"food",
+"tree"
+],
+"org": "introduced",
+"part": "Fruit, seeds",
+"uses": [
+"Ripe fruit for desserts and halo-halo",
+"Young fruit cooked with coconut milk",
+"Seeds boiled and eaten"
+],
+"warn": ""
+},
+{
+"s": "Artocarpus altilis",
+"en": "Breadfruit",
+"ceb": "Kolo",
+"tl": "Rimas",
+"cat": [
+"food",
+"tree"
+],
+"org": "native",
+"part": "Fruit",
+"uses": [
+"Starchy fruit boiled, fried or made into chips"
+],
+"warn": ""
+},
+{
+"s": "Spondias purpurea",
+"en": "Spanish plum",
+"ceb": "Sirguelas",
+"tl": "Siniguelas",
+"cat": [
+"food",
+"tree"
+],
+"org": "introduced",
+"part": "Fruit",
+"uses": [
+"Small red sweet-sour fruit in summer"
+],
+"warn": ""
+},
+{
+"s": "Syzygium cumini",
+"en": "Java plum",
+"ceb": "Lomboy",
+"tl": "Duhat",
+"cat": [
+"food",
+"tree",
+"medicinal"
+],
+"org": "native",
+"part": "Fruit, bark, seeds",
+"uses": [
+"Purple fruit eaten with salt",
+"Bark and seeds used for diarrhea and blood sugar"
+],
+"warn": ""
+},
+{
+"s": "Syzygium samarangense",
+"en": "Wax apple",
+"ceb": "Makopa",
+"tl": "Makopa",
+"cat": [
+"food",
+"tree"
+],
+"org": "native",
+"part": "Fruit",
+"uses": [
+"Crisp bell-shaped watery fruit"
+],
+"warn": ""
+},
+{
+"s": "Sandoricum koetjape",
+"en": "Santol",
+"ceb": "Santol",
+"tl": "Santol",
+"cat": [
+"food",
+"tree"
+],
+"org": "native",
+"part": "Fruit",
+"uses": [
+"Sour-sweet fruit eaten fresh or as candy and jam",
+"Rind cooked with coconut milk"
+],
+"warn": "Never swallow the seeds; they can block the intestines."
+},
+{
+"s": "Lansium parasiticum",
+"en": "Lanzones",
+"ceb": "Lansones",
+"tl": "Lanzones",
+"cat": [
+"food",
+"tree"
+],
+"org": "native",
+"part": "Fruit",
+"uses": [
+"Sweet clustered fruit; peel smoke repels mosquitoes"
+],
+"warn": "Seeds are bitter; don't chew them."
+},
+{
+"s": "Nephelium lappaceum",
+"en": "Rambutan",
+"ceb": "Rambutan",
+"tl": "Rambutan",
+"cat": [
+"food",
+"tree"
+],
+"org": "introduced",
+"part": "Fruit",
+"uses": [
+"Hairy red fruit with sweet white flesh"
+],
+"warn": ""
+},
+{
+"s": "Manilkara zapota",
+"en": "Sapodilla",
+"ceb": "Tsiko",
+"tl": "Tsiko",
+"cat": [
+"food",
+"tree"
+],
+"org": "introduced",
+"part": "Fruit",
+"uses": [
+"Very sweet brown fruit"
+],
+"warn": ""
+},
+{
+"s": "Diospyros blancoi",
+"en": "Velvet apple",
+"ceb": "Mabolo",
+"tl": "Kamagong",
+"cat": [
+"tree",
+"food"
+],
+"org": "native",
+"part": "Wood, fruit",
+"uses": [
+"Dark, very hard wood for carving and furniture",
+"Fuzzy red fruit is edible"
+],
+"warn": "Protected tree; cutting is restricted."
+},
+{
+"s": "Annona squamosa",
+"en": "Sugar apple",
+"ceb": "Atis",
+"tl": "Atis",
+"cat": [
+"food",
+"tree"
+],
+"org": "introduced",
+"part": "Fruit, leaves",
+"uses": [
+"Sweet segmented fruit",
+"Crushed leaves used against head lice"
+],
+"warn": "Seeds are toxic and can hurt eyes."
+},
+{
+"s": "Muntingia calabura",
+"en": "Jamaican cherry",
+"ceb": "Mansanitas, Datiles",
+"tl": "Aratiles",
+"cat": [
+"food",
+"tree"
+],
+"org": "introduced",
+"part": "Fruit, flowers",
+"uses": [
+"Tiny sweet red fruits kids pick",
+"Fast-growing shade tree"
+],
+"warn": ""
+},
+{
+"s": "Phyllanthus acidus",
+"en": "Star gooseberry",
+"ceb": "Karmay",
+"tl": "Iba",
+"cat": [
+"food",
+"tree"
+],
+"org": "introduced",
+"part": "Fruit",
+"uses": [
+"Sour fruit eaten with salt or pickled"
+],
+"warn": ""
+},
+{
+"s": "Antidesma bunius",
+"en": "Bignay",
+"ceb": "Bugnay",
+"tl": "Bignay",
+"cat": [
+"food",
+"tree"
+],
+"org": "native",
+"part": "Fruit",
+"uses": [
+"Clustered red-black berries for wine and jam"
+],
+"warn": ""
+},
+{
+"s": "Garcinia binucao",
+"en": "Batuan",
+"ceb": "Batwan",
+"tl": "Batuan",
+"cat": [
+"food",
+"tree"
+],
+"org": "native",
+"part": "Fruit",
+"uses": [
+"Sour fruit used in Visayan dishes like KBL and sinigang"
+],
+"warn": ""
+},
+{
+"s": "Dillenia philippinensis",
+"en": "Philippine catmon",
+"ceb": "Katmon",
+"tl": "Katmon",
+"cat": [
+"tree",
+"food"
+],
+"org": "endemic",
+"part": "Fruit",
+"uses": [
+"Sour fruit for sauces and jam",
+"Large white flowers"
+],
+"warn": ""
+},
+{
+"s": "Canarium ovatum",
+"en": "Pili",
+"ceb": "Pili",
+"tl": "Pili",
+"cat": [
+"food",
+"tree"
+],
+"org": "endemic",
+"part": "Nut",
+"uses": [
+"Rich nuts for candy and baking"
+],
+"warn": ""
+},
+{
+"s": "Theobroma cacao",
+"en": "Cacao",
+"ceb": "Kakaw",
+"tl": "Kakaw",
+"cat": [
+"food",
+"tree"
+],
+"org": "introduced",
+"part": "Seeds",
+"uses": [
+"Beans made into tablea for sikwate (hot chocolate) and champorado"
+],
+"warn": ""
+},
+{
+"s": "Ipomoea batatas",
+"en": "Sweet potato",
+"ceb": "Kamote",
+"tl": "Kamote",
+"cat": [
+"food",
+"vine"
+],
+"org": "introduced",
+"part": "Roots, tops",
+"uses": [
+"Boiled or fried roots",
+"Young tops (talbos) cooked as a vegetable"
+],
+"warn": ""
+},
+{
+"s": "Manihot esculenta",
+"en": "Cassava",
+"ceb": "Balanghoy",
+"tl": "Kamoteng kahoy",
+"cat": [
+"food"
+],
+"org": "introduced",
+"part": "Roots",
+"uses": [
+"Boiled or made into cassava cake and suman"
+],
+"warn": "Raw roots contain cyanide; always peel and cook well."
+},
+{
+"s": "Colocasia esculenta",
+"en": "Taro",
+"ceb": "Gabi",
+"tl": "Gabi",
+"cat": [
+"food"
+],
+"org": "native",
+"part": "Corm, leaves",
+"uses": [
+"Corms boiled or in sinigang",
+"Leaves cooked as laing"
+],
+"warn": "Raw parts cause itching and burning; cook thoroughly."
+},
+{
+"s": "Ipomoea aquatica",
+"en": "Water spinach",
+"ceb": "Kangkong",
+"tl": "Kangkong",
+"cat": [
+"food",
+"vine"
+],
+"org": "native",
+"part": "Shoots",
+"uses": [
+"Common leafy vegetable for adobo and sinigang"
+],
+"warn": "Wash well if picked from dirty water."
+},
+{
+"s": "Corchorus olitorius",
+"en": "Jute mallow",
+"ceb": "Saluyot",
+"tl": "Saluyot",
+"cat": [
+"food",
+"weed"
+],
+"org": "introduced",
+"part": "Leaves",
+"uses": [
+"Slimy leaves cooked in soups"
+],
+"warn": ""
+},
+{
+"s": "Basella alba",
+"en": "Malabar spinach",
+"ceb": "Alugbati",
+"tl": "Alugbati",
+"cat": [
+"food",
+"vine"
+],
+"org": "introduced",
+"part": "Leaves",
+"uses": [
+"Leafy vine eaten in soups and with monggo"
+],
+"warn": ""
+},
+{
+"s": "Sesbania grandiflora",
+"en": "Hummingbird tree",
+"ceb": "Katuray",
+"tl": "Katuray",
+"cat": [
+"food",
+"tree",
+"flower"
+],
+"org": "native",
+"part": "Flowers, leaves",
+"uses": [
+"Flowers eaten as salad or steamed"
+],
+"warn": ""
+},
+{
+"s": "Solanum melongena",
+"en": "Eggplant",
+"ceb": "Talong",
+"tl": "Talong",
+"cat": [
+"food"
+],
+"org": "introduced",
+"part": "Fruit",
+"uses": [
+"Tortang talong, pinakbet, grilled"
+],
+"warn": ""
+},
+{
+"s": "Vigna unguiculata",
+"en": "Yardlong bean",
+"ceb": "Batong",
+"tl": "Sitaw",
+"cat": [
+"food",
+"vine"
+],
+"org": "introduced",
+"part": "Pods",
+"uses": [
+"Long beans in adobo, sinigang and pinakbet"
+],
+"warn": ""
+},
+{
+"s": "Psophocarpus tetragonolobus",
+"en": "Winged bean",
+"ceb": "Kalamismis",
+"tl": "Sigarilyas",
+"cat": [
+"food",
+"vine"
+],
+"org": "introduced",
+"part": "Pods",
+"uses": [
+"Four-winged pods cooked in coconut milk or salads"
+],
+"warn": ""
+},
+{
+"s": "Lablab purpureus",
+"en": "Hyacinth bean",
+"ceb": "Bataw",
+"tl": "Bataw",
+"cat": [
+"food",
+"vine"
+],
+"org": "introduced",
+"part": "Pods",
+"uses": [
+"Flat young pods cooked as a vegetable"
+],
+"warn": "Dry beans must be cooked well; raw beans are toxic."
+},
+{
+"s": "Cucurbita maxima",
+"en": "Squash",
+"ceb": "Kalabasa",
+"tl": "Kalabasa",
+"cat": [
+"food",
+"vine"
+],
+"org": "introduced",
+"part": "Fruit, flowers, tops",
+"uses": [
+"Fruit, flowers and young tops are all cooked"
+],
+"warn": ""
+},
+{
+"s": "Capsicum frutescens",
+"en": "Bird's eye chili",
+"ceb": "Katumbal, Silikulikot",
+"tl": "Siling labuyo",
+"cat": [
+"food",
+"medicinal"
+],
+"org": "introduced",
+"part": "Fruit",
+"uses": [
+"Very hot chili for sawsawan",
+"Folk remedy for stomachache in Naga"
+],
+"warn": "Keep away from eyes."
+},
+{
+"s": "Zea mays",
+"en": "Corn",
+"ceb": "Mais",
+"tl": "Mais",
+"cat": [
+"food",
+"grass"
+],
+"org": "introduced",
+"part": "Grains",
+"uses": [
+"Corn grits (bugas mais) are a Cebuano staple",
+"Corn silk tea used as a diuretic"
+],
+"warn": ""
+},
+{
+"s": "Oryza sativa",
+"en": "Rice",
+"ceb": "Humay (plant), Bugas (grain)",
+"tl": "Palay",
+"cat": [
+"food",
+"grass"
+],
+"org": "introduced",
+"part": "Grains",
+"uses": [
+"Staple food",
+"Rice wash and grains used in folk remedies"
+],
+"warn": ""
+},
+{
+"s": "Saccharum officinarum",
+"en": "Sugarcane",
+"ceb": "Tubo",
+"tl": "Tubo",
+"cat": [
+"food",
+"grass"
+],
+"org": "introduced",
+"part": "Stem",
+"uses": [
+"Chewed raw or pressed for juice, sugar and vinegar"
+],
+"warn": ""
+},
+{
+"s": "Nypa fruticans",
+"en": "Nipa palm",
+"ceb": "Nipa",
+"tl": "Nipa",
+"cat": [
+"coastal",
+"food"
+],
+"org": "native",
+"part": "Leaves, sap",
+"uses": [
+"Leaves for nipa hut roofs",
+"Sap for tuba and vinegar",
+"Young leaves used for bathing new mothers"
+],
+"warn": ""
+},
+{
+"s": "Areca catechu",
+"en": "Betel nut palm",
+"ceb": "Bunga",
+"tl": "Bunga",
+"cat": [
+"tree"
+],
+"org": "native",
+"part": "Nut",
+"uses": [
+"Nut chewed with buyo leaf and lime (mama)",
+"Ornamental palm"
+],
+"warn": "Chewing betel nut causes mouth cancer."
+},
+{
+"s": "Piper betle",
+"en": "Betel leaf",
+"ceb": "Buyo",
+"tl": "Ikmo",
+"cat": [
+"vine",
+"medicinal"
+],
+"org": "native",
+"part": "Leaves",
+"uses": [
+"Leaf chewed with betel nut",
+"Warm leaves on the chest for cough in folk medicine"
+],
+"warn": "Chewing the betel quid causes mouth cancer."
+},
+{
+"s": "Pandanus tectorius",
+"en": "Screwpine",
+"ceb": "Baliw, Pandan",
+"tl": "Pandan-dagat",
+"cat": [
+"coastal",
+"tree"
+],
+"org": "native",
+"part": "Leaves",
+"uses": [
+"Leaves woven into mats (banig) and bags",
+"Used for teething fever in Cebu"
+],
+"warn": "Leaf edges have sharp spines."
+},
+{
+"s": "Pterocarpus indicus",
+"en": "Narra",
+"ceb": "Narra",
+"tl": "Narra",
+"cat": [
+"tree"
+],
+"org": "native",
+"part": "Wood",
+"uses": [
+"National tree of the Philippines",
+"Valued reddish wood for furniture",
+"Yellow fragrant flowers"
+],
+"warn": "Protected species; cutting needs permits."
+},
+{
+"s": "Vitex parviflora",
+"en": "Molave",
+"ceb": "Tugas",
+"tl": "Molave",
+"cat": [
+"tree",
+"medicinal"
+],
+"org": "native",
+"part": "Wood",
+"uses": [
+"Very durable wood used in old Cebu churches and houses",
+"Roots used for relapse by Naga healers"
+],
+"warn": "Threatened species."
+},
+{
+"s": "Intsia bijuga",
+"en": "Ipil",
+"ceb": "Ipil",
+"tl": "Ipil",
+"cat": [
+"tree",
+"coastal"
+],
+"org": "native",
+"part": "Wood",
+"uses": [
+"Strong hardwood for posts and floors"
+],
+"warn": "Threatened species."
+},
+{
+"s": "Cinnamomum cebuense",
+"en": "Cebu cinnamon",
+"ceb": "",
+"tl": "",
+"cat": [
+"tree",
+"medicinal"
+],
+"org": "endemic",
+"part": "Bark",
+"uses": [
+"Found only in Cebu forests like Tabunan",
+"Fragrant bark similar to cinnamon"
+],
+"warn": "Critically endangered. Please don't strip bark or cut it."
+},
+{
+"s": "Ficus microcarpa",
+"en": "Chinese banyan",
+"ceb": "Dalakit",
+"tl": "Balete",
+"cat": [
+"tree"
+],
+"org": "native",
+"part": "Whole tree",
+"uses": [
+"Huge shade tree with hanging aerial roots",
+"Surrounded by folklore about spirits (engkanto)"
+],
+"warn": ""
+},
+{
+"s": "Samanea saman",
+"en": "Rain tree",
+"ceb": "Akasya",
+"tl": "Akasya",
+"cat": [
+"tree"
+],
+"org": "introduced",
+"part": "Wood, pods",
+"uses": [
+"Wide shade tree in plazas and roads",
+"Wood for carving (woodcraft)",
+"Pods are cattle feed"
+],
+"warn": ""
+},
+{
+"s": "Delonix regia",
+"en": "Flame tree",
+"ceb": "Kabalyero",
+"tl": "Fire tree, Caballero",
+"cat": [
+"tree",
+"flower"
+],
+"org": "introduced",
+"part": "Flowers",
+"uses": [
+"Bright red-orange flowers in summer",
+"Shade tree"
+],
+"warn": "Seeds are not edible."
+},
+{
+"s": "Terminalia catappa",
+"en": "Indian almond",
+"ceb": "Talisay",
+"tl": "Talisay",
+"cat": [
+"tree",
+"coastal",
+"food"
+],
+"org": "native",
+"part": "Nut, leaves",
+"uses": [
+"Edible almond-like nut",
+"Dried leaves used in aquariums",
+"Talisay City in Cebu is named after it"
+],
+"warn": ""
+},
+{
+"s": "Calophyllum inophyllum",
+"en": "Alexandrian laurel",
+"ceb": "Bitaog",
+"tl": "Palomaria",
+"cat": [
+"tree",
+"coastal",
+"medicinal"
+],
+"org": "native",
+"part": "Seed oil",
+"uses": [
+"Seed oil (tamanu) applied on wounds, rashes and rheumatism",
+"Beach shade tree"
+],
+"warn": "Seeds and oil are toxic if eaten."
+},
+{
+"s": "Barringtonia asiatica",
+"en": "Fish poison tree",
+"ceb": "Botong",
+"tl": "Botong",
+"cat": [
+"tree",
+"coastal"
+],
+"org": "native",
+"part": "Seeds",
+"uses": [
+"Beach tree with big puffball flowers that open at night",
+"Crushed seeds were used to stun fish"
+],
+"warn": "Seeds are poisonous."
+},
+{
+"s": "Casuarina equisetifolia",
+"en": "Beach she-oak",
+"ceb": "Agoho",
+"tl": "Agoho",
+"cat": [
+"tree",
+"coastal"
+],
+"org": "native",
+"part": "Wood",
+"uses": [
+"Windbreak on beaches",
+"Firewood"
+],
+"warn": ""
+},
+{
+"s": "Rhizophora apiculata",
+"en": "Tall-stilt mangrove",
+"ceb": "Bakhaw",
+"tl": "Bakawan",
+"cat": [
+"coastal",
+"tree"
+],
+"org": "native",
+"part": "Whole tree",
+"uses": [
+"Protects coasts from storm surge",
+"Nursery for fish and crabs"
+],
+"warn": "Mangroves are protected; cutting is illegal."
+},
+{
+"s": "Avicennia marina",
+"en": "Grey mangrove",
+"ceb": "Bungalon, Api-api",
+"tl": "Bungalon",
+"cat": [
+"coastal",
+"tree"
+],
+"org": "native",
+"part": "Whole tree",
+"uses": [
+"Pioneer mangrove with pencil-like breathing roots"
+],
+"warn": "Mangroves are protected; cutting is illegal."
+},
+{
+"s": "Sonneratia alba",
+"en": "Mangrove apple",
+"ceb": "Pagatpat",
+"tl": "Pagatpat",
+"cat": [
+"coastal",
+"tree",
+"food"
+],
+"org": "native",
+"part": "Fruit",
+"uses": [
+"Sour fruit is edible",
+"Seaward mangrove"
+],
+"warn": "Mangroves are protected; cutting is illegal."
+},
+{
+"s": "Ipomoea pes-caprae",
+"en": "Beach morning glory",
+"ceb": "Lambayong",
+"tl": "Katang-katang",
+"cat": [
+"coastal",
+"vine",
+"medicinal"
+],
+"org": "native",
+"part": "Leaves",
+"uses": [
+"Holds beach sand in place",
+"Crushed leaves used on jellyfish stings and insect bites"
+],
+"warn": ""
+},
+{
+"s": "Gnetum gnemon",
+"en": "Gnemon tree",
+"ceb": "Bago",
+"tl": "Bago",
+"cat": [
+"tree",
+"food"
+],
+"org": "native",
+"part": "Leaves, seeds",
+"uses": [
+"Young leaves cooked as vegetable",
+"Seeds made into chips"
+],
+"warn": ""
+},
+{
+"s": "Bambusa blumeana",
+"en": "Thorny bamboo",
+"ceb": "Kawayan tunok",
+"tl": "Kawayang tinik",
+"cat": [
+"tree",
+"grass"
+],
+"org": "native",
+"part": "Stems, shoots",
+"uses": [
+"Building material, furniture and crafts",
+"Young shoots (labong) cooked"
+],
+"warn": "Raw shoots contain cyanide; boil before eating."
+},
+{
+"s": "Cycas riuminiana",
+"en": "Philippine cycad",
+"ceb": "Pitogo, Piyogo",
+"tl": "Pitogo",
+"cat": [
+"tree"
+],
+"org": "endemic",
+"part": "Roots, seeds",
+"uses": [
+"Palm-like plant used in landscaping",
+"Used by Argao healers for relapse"
+],
+"warn": "Seeds are very toxic to people and dogs."
+},
+{
+"s": "Plumeria rubra",
+"en": "Frangipani",
+"ceb": "Kalatsutsi",
+"tl": "Kalatsutsi",
+"cat": [
+"flower",
+"tree"
+],
+"org": "introduced",
+"part": "Flowers",
+"uses": [
+"Fragrant flowers often planted in cemeteries and gardens"
+],
+"warn": "Milky sap irritates skin and eyes."
+},
+{
+"s": "Jasminum sambac",
+"en": "Arabian jasmine",
+"ceb": "Sampaguita",
+"tl": "Sampaguita",
+"cat": [
+"flower"
+],
+"org": "introduced",
+"part": "Flowers",
+"uses": [
+"National flower; made into garlands sold outside churches"
+],
+"warn": ""
+},
+{
+"s": "Bougainvillea spectabilis",
+"en": "Bougainvillea",
+"ceb": "Bugambilya",
+"tl": "Bugambilya",
+"cat": [
+"flower",
+"vine"
+],
+"org": "introduced",
+"part": "Bracts",
+"uses": [
+"Colorful hedge and fence plant"
+],
+"warn": "Thorny stems."
+},
+{
+"s": "Ixora coccinea",
+"en": "Jungle geranium",
+"ceb": "Santan",
+"tl": "Santan",
+"cat": [
+"flower"
+],
+"org": "introduced",
+"part": "Flowers",
+"uses": [
+"Hedge flower; kids suck the nectar",
+"Flowers used for Flores de Mayo"
+],
+"warn": ""
+},
+{
+"s": "Allamanda cathartica",
+"en": "Golden trumpet",
+"ceb": "Kampanilya",
+"tl": "Kampanilya",
+"cat": [
+"flower",
+"vine"
+],
+"org": "introduced",
+"part": "Flowers",
+"uses": [
+"Yellow trumpet flowers on fences"
+],
+"warn": "All parts are poisonous."
+},
+{
+"s": "Euphorbia milii",
+"en": "Crown of thorns",
+"ceb": "Korona de Kristo",
+"tl": "Koronang tinik",
+"cat": [
+"flower"
+],
+"org": "introduced",
+"part": "Whole plant",
+"uses": [
+"Spiny potted ornamental"
+],
+"warn": "Milky sap burns skin and eyes."
+},
+{
+"s": "Nerium oleander",
+"en": "Oleander",
+"ceb": "Adelfa",
+"tl": "Adelfa",
+"cat": [
+"flower"
+],
+"org": "introduced",
+"part": "Whole plant",
+"uses": [
+"Hardy flowering shrub along roads"
+],
+"warn": "Extremely poisonous. Even small amounts can stop the heart. Never burn or eat any part."
+},
+{
+"s": "Antigonon leptopus",
+"en": "Coral vine",
+"ceb": "Kadena de amor",
+"tl": "Kadena de amor",
+"cat": [
+"flower",
+"vine",
+"weed"
+],
+"org": "introduced",
+"invasive": true,
+"part": "Flowers, tubers",
+"uses": [
+"Pink flower vine on fences"
+],
+"warn": "Invasive; smothers other plants."
+},
+{
+"s": "Canna indica",
+"en": "Indian shot",
+"ceb": "Tikas-tikas",
+"tl": "Bandera española",
+"cat": [
+"flower"
+],
+"org": "introduced",
+"part": "Seeds, rhizome",
+"uses": [
+"Garden flower; hard round seeds used as beads and toys"
+],
+"warn": ""
+},
+{
+"s": "Tagetes erecta",
+"en": "Marigold",
+"ceb": "Amarillo",
+"tl": "Amarillo",
+"cat": [
+"flower"
+],
+"org": "introduced",
+"part": "Flowers",
+"uses": [
+"Bright flowers for Undas (All Saints' Day)",
+"Planted to keep pests away from vegetables"
+],
+"warn": ""
+},
+{
+"s": "Mirabilis jalapa",
+"en": "Four o'clock flower",
+"ceb": "Alas-kwatro",
+"tl": "Maravilla",
+"cat": [
+"flower",
+"medicinal"
+],
+"org": "introduced",
+"part": "Leaves, roots",
+"uses": [
+"Flowers open in late afternoon",
+"Used for diarrhea by San Remigio healers"
+],
+"warn": "Seeds and roots are poisonous."
+},
+{
+"s": "Amaranthus spinosus",
+"en": "Spiny amaranth",
+"ceb": "Tilitis, Kalunay",
+"tl": "Kulitis",
+"cat": [
+"weed",
+"food"
+],
+"org": "introduced",
+"part": "Leaves",
+"uses": [
+"Young leaves cooked as a vegetable"
+],
+"warn": "Spiny stems."
+},
+{
+"s": "Portulaca oleracea",
+"en": "Purslane",
+"ceb": "Alusiman",
+"tl": "Kulasiman",
+"cat": [
+"weed",
+"food"
+],
+"org": "introduced",
+"part": "Leaves, stems",
+"uses": [
+"Succulent weed eaten raw or cooked"
+],
+"warn": ""
+},
+{
+"s": "Lantana camara",
+"en": "Lantana",
+"ceb": "Kantutay",
+"tl": "Bahu-bahuan",
+"cat": [
+"weed",
+"flower"
+],
+"org": "introduced",
+"invasive": true,
+"part": "Leaves",
+"uses": [
+"Colorful hedge flowers",
+"Leaves used for skin itch in folk medicine"
+],
+"warn": "Unripe berries are poisonous to children and livestock. Invasive."
+},
+{
+"s": "Tridax procumbens",
+"en": "Coat buttons",
+"ceb": "",
+"tl": "",
+"cat": [
+"weed",
+"medicinal"
+],
+"org": "introduced",
+"part": "Leaves",
+"uses": [
+"Leaf juice on cuts to stop bleeding"
+],
+"warn": ""
+},
+{
+"s": "Cyperus rotundus",
+"en": "Nutgrass",
+"ceb": "Mutha",
+"tl": "Mutha",
+"cat": [
+"weed",
+"grass"
+],
+"org": "native",
+"part": "Tubers",
+"uses": [
+"One of the world's worst weeds",
+"Tubers used as folk medicine for stomach troubles"
+],
+"warn": ""
+},
+{
+"s": "Kyllinga nemoralis",
+"en": "White kyllinga",
+"ceb": "Busikad",
+"tl": "Busikad",
+"cat": [
+"weed",
+"grass",
+"medicinal"
+],
+"org": "native",
+"part": "Flowers, leaves",
+"uses": [
+"Used in Cebu folk mixtures for headache and stomach problems"
+],
+"warn": ""
+},
+{
+"s": "Ageratum conyzoides",
+"en": "Goatweed",
+"ceb": "",
+"tl": "",
+"cat": [
+"weed",
+"medicinal"
+],
+"org": "introduced",
+"part": "Leaves",
+"uses": [
+"Crushed leaves on wounds and cuts"
+],
+"warn": "Toxic to the liver if eaten in quantity."
+},
+{
+"s": "Mikania micrantha",
+"en": "Mile-a-minute vine",
+"ceb": "",
+"tl": "",
+"cat": [
+"weed",
+"vine"
+],
+"org": "introduced",
+"invasive": true,
+"part": "Leaves",
+"uses": [
+"Leaves used on wounds in some areas"
+],
+"warn": "Very invasive vine that smothers crops and trees."
+},
+{
+"s": "Sida rhombifolia",
+"en": "Arrowleaf sida",
+"ceb": "",
+"tl": "Walis-walisan",
+"cat": [
+"weed",
+"medicinal"
+],
+"org": "introduced",
+"part": "Stems",
+"uses": [
+"Tough stems tied into brooms",
+"Folk remedy for fever"
+],
+"warn": ""
+},
+{
+"s": "Urena lobata",
+"en": "Caesar weed",
+"ceb": "",
+"tl": "Kulotan",
+"cat": [
+"weed",
+"medicinal"
+],
+"org": "introduced",
+"part": "Stem fiber, roots",
+"uses": [
+"Fiber for rope",
+"Folk remedy for colds and diarrhea"
+],
+"warn": "Burs stick to clothes and fur."
+},
+{
+"s": "Bidens pilosa",
+"en": "Beggar ticks",
+"ceb": "",
+"tl": "",
+"cat": [
+"weed",
+"food"
+],
+"org": "introduced",
+"part": "Leaves",
+"uses": [
+"Young leaves edible",
+"Seeds stick to clothes"
+],
+"warn": ""
+},
+{
+"s": "Physalis angulata",
+"en": "Cutleaf groundcherry",
+"ceb": "Putok-putok",
+"tl": "Putok-putokan",
+"cat": [
+"weed",
+"food"
+],
+"org": "introduced",
+"part": "Fruit",
+"uses": [
+"Ripe yellow fruits inside paper lanterns are edible",
+"Kids pop the husks"
+],
+"warn": "Unripe fruit and leaves are toxic."
+},
+{
+"s": "Passiflora foetida",
+"en": "Stinking passionflower",
+"ceb": "",
+"tl": "Pasyonarya",
+"cat": [
+"weed",
+"vine",
+"food"
+],
+"org": "introduced",
+"part": "Fruit",
+"uses": [
+"Ripe orange fruits are sweet and edible"
+],
+"warn": "Unripe fruit and leaves are toxic."
+},
+{
+"s": "Mimosa diplotricha",
+"en": "Giant sensitive plant",
+"ceb": "",
+"tl": "",
+"cat": [
+"weed"
+],
+"org": "introduced",
+"invasive": true,
+"part": "Whole plant",
+"uses": [
+"Thorny weed of pastures and roadsides"
+],
+"warn": "Poisonous to livestock. Invasive."
+},
+{
+"s": "Eclipta prostrata",
+"en": "False daisy",
+"ceb": "Tinta-tinta",
+"tl": "Higis-manok",
+"cat": [
+"weed",
+"medicinal"
+],
+"org": "native",
+"part": "Leaves",
+"uses": [
+"Leaf juice turns black; used to darken hair",
+"Folk use for wounds and liver"
+],
+"warn": ""
+},
+{
+"s": "Mesosphaerum suaveolens",
+"en": "Bush mint",
+"ceb": "Suob-kabayo",
+"tl": "Suob-kabayo",
+"cat": [
+"weed",
+"medicinal"
+],
+"org": "introduced",
+"part": "Leaves",
+"uses": [
+"Strong-smelling leaves burned or hung to repel insects",
+"Folk remedy for colds"
+],
+"warn": ""
+},
+{
+"s": "Stachytarpheta jamaicensis",
+"en": "Blue snakeweed",
+"ceb": "",
+"tl": "Kandi-kandilaan",
+"cat": [
+"weed",
+"medicinal",
+"flower"
+],
+"org": "introduced",
+"part": "Leaves",
+"uses": [
+"Folk tea for fever and stomach problems",
+"Small blue flowers attract butterflies"
+],
+"warn": ""
+},
+{
+"s": "Pistia stratiotes",
+"en": "Water lettuce",
+"ceb": "Kiapo",
+"tl": "Kiapo",
+"cat": [
+"weed"
+],
+"org": "introduced",
+"invasive": true,
+"part": "Leaves",
+"uses": [
+"Floating plant in ponds; pig feed when cooked"
+],
+"warn": "Invasive in waterways."
+},
+{
+"s": "Pontederia crassipes",
+"en": "Water hyacinth",
+"ceb": "Water lily",
+"tl": "Water lily",
+"cat": [
+"weed",
+"flower"
+],
+"org": "introduced",
+"invasive": true,
+"part": "Stems",
+"uses": [
+"Dried stems woven into bags and furniture"
+],
+"warn": "Clogs rivers and drainage."
+},
+{
+"s": "Alternanthera sessilis",
+"en": "Sessile joyweed",
+"ceb": "",
+"tl": "",
+"cat": [
+"weed",
+"food"
+],
+"org": "native",
+"part": "Leaves",
+"uses": [
+"Leaves eaten as a vegetable"
+],
+"warn": ""
+},
+{
+"s": "Sterculia foetida",
+"en": "Wild almond",
+"ceb": "Kalumpang",
+"tl": "Kalumpang",
+"cat": [
+"tree",
+"food"
+],
+"org": "native",
+"part": "Seeds",
+"uses": [
+"Roasted seeds edible",
+"Flowers smell bad"
+],
+"warn": "Eat only roasted seeds and in moderation."
+},
+{
+"s": "Erythrina variegata",
+"en": "Indian coral tree",
+"ceb": "Dapdap",
+"tl": "Dapdap",
+"cat": [
+"tree",
+"flower",
+"medicinal"
+],
+"org": "native",
+"part": "Leaves, bark",
+"uses": [
+"Red flowers; living fence and shade",
+"Leaves used for fever and joint pain poultice"
+],
+"warn": "Seeds are poisonous."
+},
+{
+"s": "Alstonia scholaris",
+"en": "Blackboard tree",
+"ceb": "Dita",
+"tl": "Dita",
+"cat": [
+"tree",
+"medicinal"
+],
+"org": "native",
+"part": "Bark",
+"uses": [
+"Bark used as folk remedy for fever and malaria",
+"Soft wood once used for school slates"
+],
+"warn": "Bark contains strong alkaloids; not for home use."
+},
+{
+"s": "Spathodea campanulata",
+"en": "African tulip tree",
+"ceb": "",
+"tl": "African tulip",
+"cat": [
+"tree",
+"flower"
+],
+"org": "introduced",
+"invasive": true,
+"part": "Flowers",
+"uses": [
+"Orange-red cup flowers; kids squirt water from buds"
+],
+"warn": "Invasive in forests."
+},
+{
+"s": "Swietenia macrophylla",
+"en": "Big-leaf mahogany",
+"ceb": "Mahogany",
+"tl": "Mahogany",
+"cat": [
+"tree"
+],
+"org": "introduced",
+"part": "Wood",
+"uses": [
+"Timber and reforestation tree (now discouraged)"
+],
+"warn": "Not good for native wildlife; native trees are preferred for planting."
+},
+{
+"s": "Gmelina arborea",
+"en": "Gmelina",
+"ceb": "Gmelina",
+"tl": "Yemane",
+"cat": [
+"tree"
+],
+"org": "introduced",
+"part": "Wood",
+"uses": [
+"Fast-growing tree for lumber and pulp"
+],
+"warn": ""
+},
+{
+"s": "Tectona grandis",
+"en": "Teak",
+"ceb": "Kalayate",
+"tl": "Teka",
+"cat": [
+"tree",
+"medicinal"
+],
+"org": "introduced",
+"part": "Wood, leaves",
+"uses": [
+"Durable furniture wood",
+"Leaf decoction used in old folk medicine"
+],
+"warn": ""
+},
+{
+"s": "Cassia fistula",
+"en": "Golden shower tree",
+"ceb": "",
+"tl": "Kanya fistula",
+"cat": [
+"tree",
+"flower",
+"medicinal"
+],
+"org": "introduced",
+"part": "Flowers, pod pulp",
+"uses": [
+"Hanging yellow flower clusters",
+"Pod pulp is a traditional laxative"
+],
+"warn": ""
+},
+{
+"s": "Senna siamea",
+"en": "Kassod tree",
+"ceb": "",
+"tl": "",
+"cat": [
+"tree"
+],
+"org": "introduced",
+"part": "Wood",
+"uses": [
+"Shade and firewood tree"
+],
+"warn": "Leaves can be toxic to the liver."
+},
+{
+"s": "Pithecellobium dulce",
+"en": "Manila tamarind",
+"ceb": "Kamonsil",
+"tl": "Kamatsile",
+"cat": [
+"tree",
+"food"
+],
+"org": "introduced",
+"part": "Pods",
+"uses": [
+"Sweet white aril in curly pods is eaten"
+],
+"warn": "Thorny branches."
+},
+{
+"s": "Sesamum indicum",
+"en": "Sesame",
+"ceb": "Lunga",
+"tl": "Linga",
+"cat": [
+"food",
+"medicinal"
+],
+"org": "introduced",
+"part": "Seeds",
+"uses": [
+"Seeds for food and oil",
+"Used in Cebu folk mixtures for headache"
+],
+"warn": ""
+},
+{
+"s": "Chrysanthemum indicum",
+"en": "Indian chrysanthemum",
+"ceb": "Mansanilya",
+"tl": "Mansanilya",
+"cat": [
+"flower",
+"medicinal"
+],
+"org": "introduced",
+"part": "Leaves",
+"uses": [
+"Leaves used by Cebu folk healers for stomachache and 'pasma'"
+],
+"warn": ""
+},
+{
+"s": "Justicia gendarussa",
+"en": "Willow-leaved justicia",
+"ceb": "Alayupyup",
+"tl": "",
+"cat": [
+"medicinal"
+],
+"org": "native",
+"part": "Leaves, roots",
+"uses": [
+"Hedge plant; used by Argao healers for relapse",
+"Leaves used on sprains"
+],
+"warn": ""
+},
+{
+"s": "Phyllodium pulchellum",
+"en": "Phyllodium",
+"ceb": "Gaan-gaan",
+"tl": "",
+"cat": [
+"medicinal",
+"weed"
+],
+"org": "native",
+"part": "Roots",
+"uses": [
+"Used for relapse by Naga and San Fernando healers"
+],
+"warn": ""
+},
+{
+"s": "Corypha utan",
+"en": "Buri palm",
+"ceb": "Buli",
+"tl": "Buri",
+"cat": [
+"tree",
+"food"
+],
+"org": "native",
+"part": "Leaves, sap, pith",
+"uses": [
+"Leaves woven into hats, mats and bags",
+"Sap for tuba; pith for starch (ubod)",
+"Roots used for flatulence in Naga"
+],
+"warn": ""
+},
+{
+"s": "Agathis philippinensis",
+"en": "Almaciga",
+"ceb": "Sawong",
+"tl": "Almasiga",
+"cat": [
+"tree",
+"medicinal"
+],
+"org": "native",
+"part": "Resin",
+"uses": [
+"Resin (Manila copal) for varnish and torches",
+"Roots used for relapse by Cebu healers"
+],
+"warn": "Threatened species."
+},
+{
+"s": "Echinochloa colona",
+"en": "Jungle rice",
+"ceb": "",
+"tl": "",
+"cat": [
+"weed",
+"grass"
+],
+"org": "native",
+"part": "Whole plant",
+"uses": [
+"Major weed in rice fields; fodder"
+],
+"warn": ""
+},
+{
+"s": "Coccinia grandis",
+"en": "Ivy gourd",
+"ceb": "",
+"tl": "Pepinitong-gubat",
+"cat": [
+"vine",
+"food",
+"weed"
+],
+"org": "introduced",
+"part": "Fruit, shoots",
+"uses": [
+"Young fruits and shoots cooked as a vegetable"
+],
+"warn": ""
+},
+{
+"s": "Solanum torvum",
+"en": "Turkey berry",
+"ceb": "",
+"tl": "",
+"cat": [
+"weed",
+"food",
+"medicinal"
+],
+"org": "introduced",
+"part": "Fruit",
+"uses": [
+"Small bitter green fruits cooked in some dishes",
+"Folk remedy for cough"
+],
+"warn": "Leaves and unripe parts may be toxic in quantity."
+},
+{
+"s": "Commelina diffusa",
+"en": "Climbing dayflower",
+"ceb": "",
+"tl": "",
+"cat": [
+"weed",
+"medicinal"
+],
+"org": "native",
+"part": "Leaves",
+"uses": [
+"Small blue flowers in moist areas",
+"Leaves applied on boils and burns"
+],
+"warn": ""
+},
+{
+"s": "Cleome rutidosperma",
+"en": "Fringed spider flower",
+"ceb": "",
+"tl": "",
+"cat": [
+"weed"
+],
+"org": "introduced",
+"part": "Leaves",
+"uses": [
+"Common lawn and garden weed with violet flowers"
+],
+"warn": ""
+},
+{
+"s": "Synedrella nodiflora",
+"en": "Nodeweed",
+"ceb": "",
+"tl": "Tuhod-manok",
+"cat": [
+"weed",
+"medicinal"
+],
+"org": "introduced",
+"part": "Leaves",
+"uses": [
+"Yellow-flowered garden weed; leaves used on wounds"
+],
+"warn": ""
+},
+{
+"s": "Wollastonia biflora",
+"en": "Beach sunflower",
+"ceb": "",
+"tl": "",
+"cat": [
+"coastal",
+"medicinal"
+],
+"org": "native",
+"part": "Roots, leaves",
+"uses": [
+"Yellow flowers along beaches",
+"Used for flatulence by Argao healers"
+],
+"warn": ""
+}
+]
+}
